@@ -10,7 +10,9 @@ SENTENCE = (
 
 def check(sentence: str) -> None:
     """Fail loudly rather than ship an entry the gate would refuse."""
-    if not 1 <= len(sentence) <= 280:
+    if sentence != sentence.strip() or "\n" in sentence or "\r" in sentence:
+        raise ValueError("entry must be a single line with no edge whitespace")
+    if not 1 <= len(sentence.strip()) <= 280:
         raise ValueError(f"sentence is {len(sentence)} chars, gate allows 1-280")
     enders = sum(sentence.count(mark) for mark in ".!?")
     if enders != 1 or not sentence.endswith("."):
